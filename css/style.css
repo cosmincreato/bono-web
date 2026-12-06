@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;font-family:var(--font);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--s6);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;font-family:var(--font);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--s6);-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2{line-height:1.1;letter-spacing:-.02em;margin:0 0 .5em}
@@ -29,8 +29,8 @@ code{font-family:Consolas,'Cascadia Mono',monospace;font-size:.92em;background:r
 .skip{position:absolute;left:-999px;top:12px;z-index:100;background:var(--paper);padding:10px 16px;border-radius:8px}
 .skip:focus{left:12px}
 
-/* ----- Bono's canvas floats above the page; it never takes clicks ----- */
-#bono{position:absolute;left:0;top:0;z-index:30;pointer-events:none;will-change:transform}
+/* ----- Bono's canvas sits in the background: above the tunnel and grass (z 1), below all text and cards (z 3) ----- */
+#bono{position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform}
 html{overflow-x:clip}
 
 /* ----- navigation ----- */
@@ -67,8 +67,8 @@ html{overflow-x:clip}
 /* ----- hero: above ground ----- */
 .hero{position:relative;min-height:100vh;padding:150px 0 calc(max(160px,17.5vw) * .9);overflow:hidden;
   background:radial-gradient(ellipse 70% 60% at 78% 55%,#fff8ea 0%,rgb(255 248 234 / 0) 70%),linear-gradient(180deg,#f8f0e1 0%,#f1e4cc 70%)}
-.hero .giant{right:-2vw;top:16vh}
-.hero-copy{position:relative;z-index:2;width:var(--wrap);margin:0 auto;padding-right:min(46%,520px)}
+.hero .giant{right:5vw;top:16vh}
+.hero-copy{position:relative;z-index:3;width:var(--wrap);margin:0 auto;padding-right:min(46%,520px)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .ground{position:absolute;left:0;right:0;bottom:0;z-index:1;line-height:0}
 .ground-art{width:100%;height:auto;min-height:160px;object-fit:cover;object-position:74% 0}
@@ -77,7 +77,7 @@ html{overflow-x:clip}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
 /* ----- underground ----- */
-.underground{position:relative;color:var(--on-soil);background:var(--s1)}
+.underground{position:relative;overflow-x:clip;color:var(--on-soil);background:var(--s1)}
 .underground .eyebrow{color:var(--sand)}
 .underground .lead,.underground .meta{color:var(--on-soil-2)}
 .tunnel-clip{position:absolute;left:0;top:0;width:100%;height:0;z-index:1;overflow:hidden;pointer-events:none;contain:strict}
@@ -92,9 +92,9 @@ html{overflow-x:clip}
 .layer>.card,.steps-wrap{position:relative;z-index:3}
 .l1{background:var(--s1)}.l2{background:var(--s2)}.l3{background:var(--s3)}.l4{background:var(--s4)}.l5{background:var(--s5)}
 .stratum-edge{position:absolute;left:0;top:-46px;width:100%;height:48px;z-index:0;display:block}
-.layer .giant{top:12%;opacity:1}
-.layer[data-bono="right"] .giant{right:-3vw}
-.layer[data-bono="left"] .giant{left:-3vw}
+.layer .giant{top:12%;opacity:1;z-index:2}
+.layer[data-bono="right"] .giant{right:5vw}
+.layer[data-bono="left"] .giant{left:5vw}
 .pebble{position:absolute;z-index:0;border-radius:46% 54% 50% 50% / 55% 48% 52% 45%;pointer-events:none;
   background:radial-gradient(circle at 34% 30%,rgb(255 255 255 / .22),rgb(255 255 255 / 0) 42%),radial-gradient(circle at 60% 72%,rgb(0 0 0 / .28),rgb(0 0 0 / 0) 60%),var(--c,#9a7457);
   box-shadow:0 3px 6px rgb(0 0 0 / .18)}
@@ -152,7 +152,8 @@ html{overflow-x:clip}
   .nav nav{display:none}
   .hero{padding-top:120px}
   .hero-copy{padding-right:0}
-  .hero .giant{top:auto;bottom:22vh;right:-6vw}
+  .hero .giant{top:auto;bottom:22vh;right:5vw;font-size:clamp(5rem,22vw,9rem)}
+  main,section,.hero,.layer,.chamber,.underground{overflow-x:clip}  .layer .giant-soil{font-size:clamp(3.5rem,19vw,9rem)}
   .layer{padding:110px 0 160px;align-items:flex-start}
   .layer[data-bono] .card{margin:0 auto;width:calc(100% - 32px);padding:28px 24px}
   .steps{grid-template-columns:1fr}
