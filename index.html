@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bono · the mole that digs through your network</title>
+  <meta name="description" content="Bono is a free Windows app that checks how safe your home or small-office network is. One click scans every device, explains what is risky in plain language and gives your network a score from 0 to 100.">
+  <meta name="theme-color" content="#f1e4cc">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <meta property="og:title" content="Bono · the mole that digs through your network">
+  <meta property="og:description" content="One click scans every device on your network and explains what is risky, in plain language. Free for Windows. Everything stays on your PC.">
+  <meta property="og:image" content="assets/og.png">
+  <link rel="preload" href="assets/bono-mole.glb" as="fetch" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#download">Skip to download</a>
+
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Bono, back to top"><img src="assets/logo.svg" alt="" width="34" height="34"><span>Bono</span></a>
+    <nav aria-label="Sections">
+      <a href="#scan">Features</a>
+      <a href="#private">Privacy</a>
+      <a href="#steps">How it works</a>
+    </nav>
+    <a class="btn btn-small" href="#download">Download</a>
+  </header>
+
+  <main id="top">
+    <!-- ===== Above ground ===== -->
+    <section class="hero" data-bono="hole">
+      <p class="giant" aria-hidden="true">BONO</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Network security for everyone</p>
+        <h1>The mole that digs through your network, <em>so you don't have to.</em></h1>
+        <p class="lead">Bono checks how safe your home or small-office network is. One click scans every device, explains what is risky in plain language and gives your network a score from 0 to 100.</p>
+        <div class="actions">
+          <a class="btn" href="downloads/bono-setup.exe" download data-download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-ghost" href="#scan">See what it does</a>
+        </div>
+        <p class="meta">Free · Windows 10 &amp; 11 · <span data-version>v0.1.0</span> · Runs entirely on your PC</p>
+      </div>
+      <div class="ground" aria-hidden="true">
+        <img class="ground-art" src="assets/surface.webp" alt="" width="2400" height="420">
+      </div>
+      <p class="dig-hint" aria-hidden="true"><span>Scroll to dig</span><svg viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></p>
+    </section>
+
+    <!-- ===== Underground ===== -->
+    <div class="underground">
+      <div class="tunnel-clip" aria-hidden="true"><svg class="tunnel" preserveAspectRatio="none"><path class="tunnel-rim"/><path class="tunnel-hole"/><path class="tunnel-floor"/></svg></div>
+      <!-- the newest stretch of tunnel, up to wherever Bono has dug, with its round (arched) end -->
+      <svg class="tunnel-front" aria-hidden="true" preserveAspectRatio="none">
+        <defs><clipPath id="front-clip"><rect class="front-cut" x="-10000" y="0" width="30000" height="30000"/></clipPath></defs>
+        <g clip-path="url(#front-clip)"><path class="tunnel-rim"/><path class="tunnel-hole"/><path class="tunnel-floor"/></g>
+      </svg>
+
+      <section class="layer l1" id="scan" data-bono="right">
+        <p class="giant giant-soil" aria-hidden="true">SCAN</p>
+        <div class="card">
+          <p class="eyebrow">01 · Scan</p>
+          <h2>One click. Every device.</h2>
+          <p>Bono finds your network on its own, scans it with nmap and lists every device it meets: phones, laptops, the smart TV, that camera nobody remembers buying. You see each one's vendor, type and open ports, and can give a name to the ones that don't have one.</p>
+          <ul class="mock-devices" aria-label="Example of a device list">
+            <li><span class="dot ok"></span><b>Router</b><span>192.168.1.1</span><span class="tag">80, 443</span></li>
+            <li><span class="dot ok"></span><b>Laptop / PC</b><span>192.168.1.24</span><span class="tag">none</span></li>
+            <li><span class="dot bad"></span><b>Camera</b><span>192.168.1.37</span><span class="tag">23, 554</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="layer l2" id="understand" data-bono="left">
+        <p class="giant giant-soil" aria-hidden="true">FIX</p>
+        <div class="card">
+          <p class="eyebrow">02 · Understand</p>
+          <h2>Plain language. Real fixes.</h2>
+          <p>Every problem comes with what it means, why it matters and the steps to fix it, in English or Romanian. Each one counts towards a score from 0 to 100, so you always know where you stand and whether today's fix helped.</p>
+          <div class="mock-score" aria-label="Example: score 82 out of 100, one high finding">
+            <div class="ring" style="--v:82"><b>82</b><small>/ 100</small></div>
+            <ul>
+              <li><span class="sev high">High</span> Telnet is open on the camera</li>
+              <li><span class="sev low">Low</span> Router admin page uses HTTP</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer l3" id="watch" data-bono="right">
+        <p class="giant giant-soil" aria-hidden="true">WATCH</p>
+        <div class="card">
+          <p class="eyebrow">03 · Watch</p>
+          <h2>Speaks up when something changes.</h2>
+          <p>Bono lives quietly in your system tray and checks again every 10 minutes. When a new device joins or a port opens, he pops up and tells you what changed, and what to do about it. Every scan is kept, so you can compare any two.</p>
+          <div class="mock-toast" aria-label="Example notification">
+            <img src="assets/app-icon.png" alt="" width="40" height="40">
+            <div><b>New device on your network</b><span>Unknown device · 192.168.1.52 · port 8080 open</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer l4" id="private" data-bono="left">
+        <p class="giant giant-soil" aria-hidden="true">LOCAL</p>
+        <div class="card">
+          <p class="eyebrow">04 · Private</p>
+          <h2>Your network never leaves your PC.</h2>
+          <p>Scans, history and reports are stored on your computer and nowhere else. There's no account and no cloud. Bono only talks to itself on <code>127.0.0.1</code>, with a secret that changes every launch, and masks hardware addresses in everything it shows.</p>
+          <ul class="checks">
+            <li>No sign-up, no telemetry</li>
+            <li>Large-text, high-contrast and colour-blind modes</li>
+            <li>Export any scan as a PDF or CSV</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="layer l5" id="steps" data-bono="center">
+        <div class="steps-wrap">
+          <p class="eyebrow">Getting started</p>
+          <h2>Up and running in three steps.</h2>
+          <ol class="steps">
+            <li><b>Install</b><span>Run the installer. It installs for your user only and needs no admin rights.</span></li>
+            <li><b>Scan</b><span>Press <q>Scan my network</q> and accept the Windows prompt. The first scan sets up nmap once.</span></li>
+            <li><b>Fix</b><span>Work through what Bono found, most important first, and watch the score climb.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="chamber" id="download" data-bono="end">
+        <div class="chamber-inner">
+          <h2>Ready to dig in?</h2>
+          <p class="lead">Download Bono for free and give your network its first check-up in under a minute.</p>
+          <a class="btn btn-big" href="downloads/bono-setup.exe" download data-download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
+            Download for Windows
+          </a>
+          <p class="meta"><span data-file>bono Setup 0.1.0.exe</span> · Windows 10 &amp; 11 (64-bit)</p>
+          <p class="note">The installer isn't code-signed yet. If Windows SmartScreen warns you, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+        </div>
+        <footer class="foot">
+          <span><img src="assets/logo.svg" alt="" width="22" height="22"> Bono · local network security for everyone</span>
+          <span>Mole made in Blender · rocks from <a href="https://polyhaven.com">Poly Haven</a> (CC0)</span>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <!-- Bono, the live 3D mole: a small canvas that sits in the page and scrolls with it, so he never drifts off the tunnel. -->
+  <canvas id="bono" aria-hidden="true"></canvas>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
